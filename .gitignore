@@ -22,3 +22,5 @@ labels*.csv
 *.json
 *.log
 *.tgz
+# 테스트 예시 파일(합성 데이터)은 올린다.
+!tests/fixtures/*.json
