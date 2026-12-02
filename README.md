@@ -77,6 +77,21 @@ REVIEW_MODEL_DIR=models/ptext-koelectra-v4.0 REVIEW_MODEL_TOKEN=... \\
 - 경계값은 검증 세트에서 정밀도 0.5·0.8 기준으로 정했다.
 - 사진 유무는 등급에 쓰지 않는다.
 
+### 배포 아티팩트 (ptext-koelectra-v4.0, text-first-v1)
+
+AI 서버(`/opt/review-ai-models/ptext-koelectra-v4.0`)에 둔 모델 폴더의 SHA-256이다. 폴더 안 `SHA256SUMS`로 `sha256sum -c SHA256SUMS`를 돌려 같은 파일인지 확인한다. 등급 경계값은 `tests/fixtures/v4_grade_golden.json`으로 학습 규칙과 서빙(review-ai-db)이 같은 결과를 내는지 양쪽에서 테스트한다.
+
+| 파일 | SHA-256 |
+|---|---|
+| `config.json` | `4b1c5eaeda4061ac0d1b672f65f63f8506ffc6a73b33897778b3f0b051940d6a` |
+| `inference_config.json` | `e2e0b851eef86f153271b8f8141d986fcf63a5690f82f25ea0bf9a54efc072b0` |
+| `model.safetensors` | `f4313f2e4b2d2bc4b3e2b652f372e5d4dac1321b3889293eb1e37399095e902a` |
+| `policy.json` | `0d36929a8cc2511578631e6836105725a4c71d78ab47a70b681d52c8ecad1370` |
+| `special_tokens_map.json` | `b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3` |
+| `tokenizer.json` | `482e96afde0f8e350fe0131bbc340f99fe3f62ff2b0bb643a0f7faf5ba796b71` |
+| `tokenizer_config.json` | `06f6141cd1231cd88beafbcdc7860f442b2ea8115279682f29f21bf9fb20b275` |
+| `vocab.txt` | `6e886927dfcecd22029b1ba80c10a1374740259c1067fc3a28d964b7ae2d55a7` |
+
 ## 라벨 기준
 
 기준과 절차 요약은 [docs/labeling_guide.md](docs/labeling_guide.md)에 있다.
