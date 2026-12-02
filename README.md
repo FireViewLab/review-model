@@ -21,7 +21,8 @@ src/review_model/
   labeling/consensus.py       주·보조 판정 합의
   labeling/agreement.py       일치율·κ·불일치 시트
   dataset/collect.py          라벨 모으기
-  dataset/split.py            누출 없는 train/val/test 분할
+  dataset/split.py            누출 없는 train/val/test 분할 (묶음 균형 또는 작성일 순)
+  dataset/leakage.py          split 사이 근접 중복 본문 점검 (n-gram Jaccard, ID만 출력)
   training/train.py           파인튜닝 + temperature 보정 + 임계값
   training/evaluate.py        시험 세트·프로브 평가, v3.1 비교
   training/score.py           일괄 채점 (오프라인 그림자 운영)
@@ -52,7 +53,8 @@ uv pip install -e ".[train]" \
 | 4. 교차 확인 | `python -m review_model.packet.subset packet/v4_main_5000.xlsx llm/main_opus.xlsx SUSPICIOUS packet/main_susp.xlsx` 후 보조 모델로 3단계 |
 | 5. 합의 | `python -m review_model.labeling.consensus llm/main_final.xlsx llm/main_opus.xlsx llm/main_susp_sonnet.xlsx` |
 | 6. 라벨 모으기 | `python -m review_model.dataset.collect labels.csv llm/main_final.xlsx:packet/v4_main_5000_key.csv --pool pool` |
-| 7. 분할 | `python -m review_model.dataset.split labels.csv split` |
+| 7. 분할 | `python -m review_model.dataset.split labels.csv split` (작성일 순: `--by time --ratio 0.7,0.15,0.15`) |
+| 7-1. 누출 점검 | `python -m review_model.dataset.leakage split leakage.json --threshold 0.8` |
 | 8. 학습 | `python -m review_model.training.train split models/ptext-koelectra-v4.0` |
 | 9. 평가 | `python -m review_model.training.evaluate models/ptext-koelectra-v4.0 split/test.csv eval.json --baseline <v3.1>` |
 | 10. 채점 | `python -m review_model.training.score models/ptext-koelectra-v4.0 sample.csv scores.csv` |
