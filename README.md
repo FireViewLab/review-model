@@ -10,6 +10,7 @@ Re:view 리뷰 신뢰도의 **텍스트 신호(P_text) 모델 v4.0**을 만드�
 ```
 sql/                          운영 DB 조회 (Postgres)
   survey_*.sql                필드 보유율·하루 몰림·중복 분포 조사
+  survey_v5_signals.sql       v5 신호(재구매·체험·한 달 사용·삭제) 관측률을 v4 등급·수집 월별로 조사
   candidate_rows.sql          플랫폼별 리뷰 + 상품·작성자·중복 집계 행
 src/review_model/
   constants.py                라벨·신호 코드·플랫폼 정의
