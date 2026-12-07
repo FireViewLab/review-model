@@ -52,3 +52,51 @@ def fit_temperature(logit_diff, y) -> float:
         if nll < best:
             best, best_t = nll, float(t)
     return best_t
+
+
+WILSON_Z = 1.959963984540054  # 양측 95%
+
+
+def wilson_interval(successes: int, n: int, z: float = WILSON_Z) -> tuple[float, float] | None:
+    """이항 비율의 Wilson 신뢰구간. 표본이 없으면 None."""
+    if n <= 0:
+        return None
+    p = successes / n
+    denom = 1 + z * z / n
+    center = (p + z * z / (2 * n)) / denom
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / denom
+    return max(0.0, center - half), min(1.0, center + half)
+
+
+def reliability_table(y, p, bins: int = 10) -> list[dict]:
+    """0~1을 같은 폭 구간으로 나눠 구간별 평균 확률과 실제 양성 비율을 낸다. 1.0은 마지막 구간에 넣는다."""
+    y, p = np.asarray(y, dtype=float), np.asarray(p, dtype=float)
+    index = np.clip((p * bins).astype(int), 0, bins - 1)
+    rows = []
+    for b in range(bins):
+        mask = index == b
+        n = int(mask.sum())
+        rows.append(
+            {
+                "low": b / bins,
+                "high": (b + 1) / bins,
+                "n": n,
+                "mean_probability": float(p[mask].mean()) if n else None,
+                "positive_rate": float(y[mask].mean()) if n else None,
+            }
+        )
+    return rows
+
+
+def expected_calibration_error(y, p, bins: int = 10) -> float | None:
+    """ECE: 구간별 |평균 확률 - 양성 비율|을 구간 표본 수로 가중 평균한다. 표본이 없으면 None."""
+    total = len(np.asarray(y))
+    if total == 0:
+        return None
+    return float(
+        sum(
+            r["n"] / total * abs(r["mean_probability"] - r["positive_rate"])
+            for r in reliability_table(y, p, bins)
+            if r["n"]
+        )
+    )
